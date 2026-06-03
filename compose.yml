@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: jwt_app_postgres
+    environment:
+      POSTGRES_DB: jwt_app_db
+      POSTGRES_USER: jwt_user
+      POSTGRES_PASSWORD: jwt_password
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
